@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sony Pictures Animation: Film Performance 2010-2030</title>
+<meta name="claude:search" content="An unofficial statistics report on Sony Pictures Animation films from 2010 to 2030, compiled from public box office trackers and trade press. It ranks theatrical releases by worldwide gross and by gross-to-budget ratio, lists direct-to-streaming deals with Netflix and Amazon, and shows upcoming projects. Clean newspaper-style layout with KPI cards, bar charts and sortable-looking tables; similar to a box office scorecard or studio performance dashboard.">
+<style>
+:root {
+  --bg: #fbfaf8; --panel: #ffffff; --fg: #1f1e1c; --muted: #6b6862; --line: #e6e3dd; --ref: #b4483c;
+  --c0: #3b6fb6; --c1: #c0392b; --c2: #d08a2e; --c3: #3f9a7a;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1b1a19; --panel: #242321; --fg: #f1efea; --muted: #a8a49c; --line: #3a3835; --ref: #e57a6e;
+    --c0: #6f9be0; --c1: #e5776a; --c2: #e6a95a; --c3: #63c29f; }
+}
+:root[data-theme=dark] { --bg: #1b1a19; --panel: #242321; --fg: #f1efea; --muted: #a8a49c; --line: #3a3835; --ref: #e57a6e;
+    --c0: #6f9be0; --c1: #e5776a; --c2: #e6a95a; --c3: #63c29f; color-scheme: dark; }
+:root[data-theme=light] { --bg: #fbfaf8; --panel: #ffffff; --fg: #1f1e1c; --muted: #6b6862; --line: #e6e3dd; --ref: #b4483c;
+  --c0: #3b6fb6; --c1: #c0392b; --c2: #d08a2e; --c3: #3f9a7a; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 48px; display: flex; flex-direction: column; gap: 28px; }
+h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+.sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+.lede { color: var(--muted); margin: 0; max-width: 64ch; }
+.lede b { color: var(--fg); font-weight: 600; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.disclaimer { margin: 12px 0 0; font-size: 12px; color: var(--muted); border-left: 3px solid var(--line); padding: 2px 0 2px 10px; max-width: 72ch; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+.kpi-label { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+.kpi-value { font-family: Georgia, serif; font-size: 32px; margin: 0; font-variant-numeric: tabular-nums; }
+.kpi-note { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; list-style: none; padding: 0; margin: 0 0 14px; font-size: 12px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
+.refkey { width: 14px; border-top: 2px dashed var(--ref); display: inline-block; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; }
+.tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0,0,0,.12); border-radius: 8px; padding: 8px 10px; font-size: 12px; max-width: 250px; z-index: 2; }
+.tip .m { color: var(--muted); }
+.stack { display: flex; height: 22px; border-radius: 4px; overflow: hidden; margin: 6px 0 12px; }
+.stack div { height: 100%; }
+.shares { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 16px; font-size: 13px; }
+.shares .row { display: flex; align-items: baseline; gap: 8px; }
+.shares .pct { font-variant-numeric: tabular-nums; font-weight: 600; }
+.shares .amt { color: var(--muted); font-variant-numeric: tabular-nums; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+.tw { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); padding: 6px 8px; white-space: nowrap; }
+td { border-bottom: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
+.num { text-align: right; white-space: nowrap; }
+.note { color: var(--muted); min-width: 220px; }
+.tag { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; font-size: 12px; }
+.below { color: var(--ref); }
+details { font-size: 13px; color: var(--muted); }
+summary { cursor: pointer; color: var(--fg); font-weight: 600; }
+details ul { padding-left: 1.2em; margin: 10px 0 0; }
+details li { margin-bottom: 6px; }
+details h3 { font-size: 13px; color: var(--fg); margin: 14px 0 4px; }
+footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+@media print { .card { break-inside: avoid; } details > *:not(summary) { display: block; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Studio performance report</p>
+    <h1>Sony Pictures Animation: film performance, 2010–2030</h1>
+    <p class="lede" id="lede"></p>
+    <p class="disclaimer">Unofficial compilation from public box office trackers and trade press. Not Sony internal data. Budgets and streaming deal values are reported estimates.</p>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card">
+    <h2>Share of theatrical gross by IP category</h2>
+    <p class="sub">Theatrical releases 2010–2026, original release runs.</p>
+    <div class="stack" id="stack" role="img"></div>
+    <div class="shares" id="shares"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Theatrical ranking: worldwide gross</h2>
+      <p class="sub">US$ millions, original release only (re-releases excluded).</p>
+      <ul class="legend" id="legend1"></ul>
+      <div class="chart" id="chartGross"></div>
+    </section>
+    <section class="card">
+      <h2>Return on budget (gross ÷ budget)</h2>
+      <p class="sub">Dashed line: ~2.5× rough theatrical break-even after exhibitor share and marketing.</p>
+      <ul class="legend" id="legend2"></ul>
+      <div class="chart" id="chartRoi"></div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Theatrical releases</h2>
+    <p class="sub">Ranked by worldwide gross. Budget is the reported production budget, excluding marketing.</p>
+    <div class="tw"><table>
+      <thead><tr><th class="num">#</th><th>Title</th><th>Year</th><th>IP category</th><th>Partner / IP owner</th><th class="num">Gross ($M)</th><th class="num">Budget ($M)</th><th class="num">Gross ÷ budget</th><th>Note</th></tr></thead>
+      <tbody id="tTheatrical"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Direct-to-streaming releases</h2>
+    <p class="sub">Ranked by the reported amount the streamer paid Sony. These titles have no comparable box office.</p>
+    <div class="tw"><table>
+      <thead><tr><th class="num">#</th><th>Title</th><th>Year</th><th>Platform</th><th>IP category</th><th>Deal type</th><th class="num">Budget ($M)</th><th class="num">Deal ($M)</th><th class="num">Deal ÷ budget</th><th>Note</th></tr></thead>
+      <tbody id="tStreaming"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Pipeline, 2027 onward</h2>
+    <p class="sub">Announced projects; dates are approximate.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Title</th><th>Expected</th><th>Platform</th><th>IP category</th><th>Deal type</th><th>Partner</th><th>Note</th></tr></thead>
+      <tbody id="tPipe"></tbody>
+    </table></div>
+  </section>
+
+  <details>
+    <summary>Definitions, method and exclusions</summary>
+    <h3>IP categories</h3>
+    <ul>
+      <li><b>Sony original:</b> characters and worlds created by Sony, which owns every right (film, merchandise, games). Hotel Transylvania, GOAT, KPop Demon Hunters, Ghostbusters.</li>
+      <li><b>Sony-held film rights:</b> Sony owns the long-term film rights but not the character. Spider-Man belongs to Marvel; Sony holds the film rights, Marvel/Disney the merchandise.</li>
+      <li><b>Licensed:</b> adapted from another owner's property under a licence that can move. The Smurfs (Peyo/IMPS; the 2025 Smurfs film was made by Paramount), Peter Rabbit (Frederick Warne), Cloudy with a Chance of Meatballs (picture book).</li>
+      <li><b>Co-production:</b> made with another studio that shares rights and revenue (Aardman, Rovio, Walden, Base FX/Tencent, Amazon MGM).</li>
+    </ul>
+    <h3>Deal types</h3>
+    <ul>
+      <li><b>Sold to streamer:</b> made for theaters, then sold to a streamer during the pandemic or after a distributor withdrew.</li>
+      <li><b>Streamer-funded:</b> the streamer paid the production budget plus a fee and took the rights (KPop Demon Hunters, under the 2021 first-look deal).</li>
+      <li><b>Netflix co-production:</b> developed with Netflix from the start, released on Netflix.</li>
+    </ul>
+    <h3>Method</h3>
+    <ul>
+      <li>Box office is worldwide gross for the original release from Box Office Mojo; re-releases are excluded. The Angry Birds Movie 2 uses the Box Office Mojo figure as reported by The Hollywood Reporter.</li>
+      <li>Budgets and deal values are reported figures (Wikipedia, The Numbers, Variety, Deadline, Puck). Where a range is reported, ratios use the midpoint.</li>
+      <li>Gross ÷ budget ignores marketing and the exhibitors' share (roughly half of gross). Around 2.5× is a common rule of thumb for theatrical break-even.</li>
+      <li>Deal ÷ budget shows what the streamer paid relative to production cost; the margin over 1× is roughly Sony's profit on the sale.</li>
+    </ul>
+    <h3>Excluded</h3>
+    <ul>
+      <li>The Angry Birds Movie (2016): produced by Rovio, Sony distributed only. The Angry Birds Movie 3: Paramount, no Sony involvement.</li>
+      <li>Peter Rabbit 2 (2021): made without Sony Pictures Animation.</li>
+      <li>Goosebumps (2015) and Goosebumps 2 (2018): primarily live-action.</li>
+      <li>Direct-to-video titles: Open Season: Scared Silly (2015), Surf's Up 2: WaveMania (2017).</li>
+      <li>Wish Dragon 2: an independent production without Sony.</li>
+    </ul>
+  </details>
+
+  <footer>Data as of December 10, 2026. Sources: Box Office Mojo, The Numbers, Wikipedia, Variety, Deadline, The Hollywood Reporter, Puck, TheWrap.</footer>
+</div>
+
+<script>
+const FILMS = [{"title": "Spider-Man: Across the Spider-Verse", "year": "2023", "release": "Jun 2023", "status": "Released", "platform": "Theatrical", "category": "Sony-held film rights", "model": "Sony theatrical", "partner": "Marvel (character owner)", "gross_musd": "690.5", "budget_low_musd": "100", "budget_high_musd": "150", "deal_musd": "", "note": "Budget reported as a range; ROI uses the midpoint"}, {"title": "The Smurfs", "year": "2011", "release": "Jul 2011", "status": "Released", "platform": "Theatrical", "category": "Licensed", "model": "Sony theatrical", "partner": "Peyo / IMPS (IP owner)", "gross_musd": "563.7", "budget_low_musd": "110", "budget_high_musd": "110", "deal_musd": "", "note": "Live-action / CG hybrid"}, {"title": "Hotel Transylvania 3: Summer Vacation", "year": "2018", "release": "Jul 2018", "status": "Released", "platform": "Theatrical", "category": "Sony original", "model": "Sony theatrical", "partner": "", "gross_musd": "528.6", "budget_low_musd": "80", "budget_high_musd": "80", "deal_musd": "", "note": "Franchise peak"}, {"title": "Hotel Transylvania 2", "year": "2015", "release": "Sep 2015", "status": "Released", "platform": "Theatrical", "category": "Sony original", "model": "Sony theatrical", "partner": "", "gross_musd": "474.8", "budget_low_musd": "80", "budget_high_musd": "80", "deal_musd": "", "note": ""}, {"title": "Spider-Man: Into the Spider-Verse", "year": "2018", "release": "Dec 2018", "status": "Released", "platform": "Theatrical", "category": "Sony-held film rights", "model": "Sony theatrical", "partner": "Marvel (character owner)", "gross_musd": "375.6", "budget_low_musd": "90", "budget_high_musd": "90", "deal_musd": "", "note": "Oscar, Best Animated Feature"}, {"title": "Hotel Transylvania", "year": "2012", "release": "Sep 2012", "status": "Released", "platform": "Theatrical", "category": "Sony original", "model": "Sony theatrical", "partner": "", "gross_musd": "358.4", "budget_low_musd": "85", "budget_high_musd": "85", "deal_musd": "", "note": "Franchise launch"}, {"title": "Peter Rabbit", "year": "2018", "release": "Feb 2018", "status": "Released", "platform": "Theatrical", "category": "Licensed", "model": "Sony theatrical", "partner": "Frederick Warne / Penguin (IP owner)", "gross_musd": "351.3", "budget_low_musd": "50", "budget_high_musd": "50", "deal_musd": "", "note": "Live-action / CG hybrid"}, {"title": "The Smurfs 2", "year": "2013", "release": "Jul 2013", "status": "Released", "platform": "Theatrical", "category": "Licensed", "model": "Sony theatrical", "partner": "Peyo / IMPS (IP owner)", "gross_musd": "347.5", "budget_low_musd": "105", "budget_high_musd": "105", "deal_musd": "", "note": "Live-action / CG hybrid"}, {"title": "Cloudy with a Chance of Meatballs 2", "year": "2013", "release": "Sep 2013", "status": "Released", "platform": "Theatrical", "category": "Licensed", "model": "Sony theatrical", "partner": "Based on the Barretts' picture book", "gross_musd": "274.3", "budget_low_musd": "78", "budget_high_musd": "78", "deal_musd": "", "note": "Out-grossed the 2009 original"}, {"title": "The Emoji Movie", "year": "2017", "release": "Jul 2017", "status": "Released", "platform": "Theatrical", "category": "Sony original", "model": "Sony theatrical", "partner": "", "gross_musd": "217.8", "budget_low_musd": "50", "budget_high_musd": "50", "deal_musd": "", "note": "Panned by critics, profitable"}, {"title": "Smurfs: The Lost Village", "year": "2017", "release": "Apr 2017", "status": "Released", "platform": "Theatrical", "category": "Licensed", "model": "Sony theatrical", "partner": "Peyo / IMPS (IP owner)", "gross_musd": "197.2", "budget_low_musd": "60", "budget_high_musd": "60", "deal_musd": "", "note": "Fully animated reboot"}, {"title": "GOAT", "year": "2026", "release": "Feb 2026", "status": "Released", "platform": "Theatrical", "category": "Sony original", "model": "Sony theatrical", "partner": "", "gross_musd": "194.9", "budget_low_musd": "80", "budget_high_musd": "90", "deal_musd": "", "note": "Original IP; budget reported as a range"}, {"title": "The Angry Birds Movie 2", "year": "2019", "release": "Aug 2019", "status": "Released", "platform": "Theatrical", "category": "Co-production", "model": "Co-production", "partner": "Rovio", "gross_musd": "147.8", "budget_low_musd": "65", "budget_high_musd": "65", "deal_musd": "", "note": "Rovio IP"}, {"title": "Arthur Christmas", "year": "2011", "release": "Nov 2011", "status": "Released", "platform": "Theatrical", "category": "Co-production", "model": "Co-production", "partner": "Aardman", "gross_musd": "147.4", "budget_low_musd": "100", "budget_high_musd": "100", "deal_musd": "", "note": ""}, {"title": "The Pirates! Band of Misfits", "year": "2012", "release": "Apr 2012", "status": "Released", "platform": "Theatrical", "category": "Co-production", "model": "Co-production", "partner": "Aardman", "gross_musd": "123.1", "budget_low_musd": "55", "budget_high_musd": "55", "deal_musd": "", "note": "Stop-motion"}, {"title": "The Star", "year": "2017", "release": "Nov 2017", "status": "Released", "platform": "Theatrical", "category": "Co-production", "model": "Co-production", "partner": "Walden Media, Affirm, Jim Henson Co.", "gross_musd": "62.9", "budget_low_musd": "20", "budget_high_musd": "20", "deal_musd": "", "note": "Low budget"}, {"title": "KPop Demon Hunters", "year": "2025", "release": "Jun 2025", "status": "Released", "platform": "Netflix", "category": "Sony original", "model": "Streamer-funded", "partner": "Netflix", "gross_musd": "", "budget_low_musd": "100", "budget_high_musd": "100", "deal_musd": "120", "note": "Netflix paid the ~$100M budget plus a ~$20-25M fee and holds worldwide and franchise rights"}, {"title": "The Mitchells vs. the Machines", "year": "2021", "release": "Apr 2021", "status": "Released", "platform": "Netflix", "category": "Sony original", "model": "Sold to streamer", "partner": "Netflix", "gross_musd": "", "budget_low_musd": "50", "budget_high_musd": "100", "deal_musd": "100", "note": "Reported $100M+ for worldwide rights ex-China; budget reported as $50-100M"}, {"title": "Hotel Transylvania: Transformania", "year": "2022", "release": "Jan 2022", "status": "Released", "platform": "Prime Video", "category": "Sony original", "model": "Sold to streamer", "partner": "Amazon", "gross_musd": "", "budget_low_musd": "75", "budget_high_musd": "75", "deal_musd": "100", "note": "Reported ~$100M+; Sony kept home entertainment, linear TV and China theatrical"}, {"title": "Vivo", "year": "2021", "release": "Aug 2021", "status": "Released", "platform": "Netflix", "category": "Sony original", "model": "Sold to streamer", "partner": "Netflix", "gross_musd": "", "budget_low_musd": "", "budget_high_musd": "", "deal_musd": "", "note": "Deal undisclosed; Sony kept China, home entertainment and linear TV rights"}, {"title": "Wish Dragon", "year": "2021", "release": "Jun 2021", "status": "Released", "platform": "Netflix", "category": "Co-production", "model": "Sold to streamer", "partner": "Base FX, Tencent, Sparkle Roll", "gross_musd": "", "budget_low_musd": "25", "budget_high_musd": "25", "deal_musd": "", "note": "Deal undisclosed; theatrical in China (~$25.9M), Netflix elsewhere"}, {"title": "Fixed", "year": "2025", "release": "Aug 2025", "status": "Released", "platform": "Netflix", "category": "Sony original", "model": "Sold to streamer", "partner": "Netflix", "gross_musd": "", "budget_low_musd": "", "budget_high_musd": "", "deal_musd": "", "note": "Deal and budget undisclosed; first R-rated SPA film, dropped by Warner Bros."}, {"title": "Spider-Man: Beyond the Spider-Verse", "year": "2027", "release": "Jun 2027", "status": "Upcoming", "platform": "Theatrical", "category": "Sony-held film rights", "model": "Sony theatrical", "partner": "Marvel (character owner)", "gross_musd": "", "budget_low_musd": "", "budget_high_musd": "", "deal_musd": "", "note": "Final film of the trilogy"}, {"title": "The Haunting of Hotel Transylvania", "year": "2027", "release": "Oct 2027", "status": "Upcoming", "platform": "Theatrical", "category": "Co-production", "model": "Co-production", "partner": "Amazon MGM", "gross_musd": "", "budget_low_musd": "", "budget_high_musd": "", "deal_musd": "", "note": "Sony distributes North America; Amazon MGM international"}, {"title": "Buds", "year": "2027", "release": "Dec 2027", "status": "Upcoming", "platform": "Theatrical", "category": "Sony original", "model": "Sony theatrical", "partner": "", "gross_musd": "", "budget_low_musd": "", "budget_high_musd": "", "deal_musd": "", "note": "Moved to the holiday slot after GOAT"}, {"title": "Ghostbusters: Night Shift (series)", "year": "2027", "release": "2027", "status": "Upcoming", "platform": "Netflix", "category": "Sony original", "model": "Netflix co-production", "partner": "Netflix", "gross_musd": "", "budget_low_musd": "", "budget_high_musd": "", "deal_musd": "", "note": "Sony-owned Ghostbusters IP"}, {"title": "The Mitchells vs. the Machines 2", "year": "", "release": "TBA", "status": "Upcoming", "platform": "Netflix", "category": "Sony original", "model": "Netflix co-production", "partner": "Netflix", "gross_musd": "", "budget_low_musd": "", "budget_high_musd": "", "deal_musd": "", "note": "Planned as a closer creative partnership"}, {"title": "Untitled Ghostbusters animated film", "year": "", "release": "TBA", "status": "Upcoming", "platform": "Netflix", "category": "Sony original", "model": "Netflix co-production", "partner": "Netflix", "gross_musd": "", "budget_low_musd": "", "budget_high_musd": "", "deal_musd": "", "note": "In development"}, {"title": "KPop Demon Hunters 2", "year": "2029", "release": "2029", "status": "Upcoming", "platform": "Netflix", "category": "Sony original", "model": "Streamer-funded", "partner": "Netflix", "gross_musd": "", "budget_low_musd": "", "budget_high_musd": "", "deal_musd": "", "note": "Terms undisclosed"}];
+const CATS = ['Sony original', 'Sony-held film rights', 'Licensed', 'Co-production'];
+const color = (c) => `var(--c${Math.max(0, CATS.indexOf(c))})`;
+const BREAK_EVEN = 2.5;
+const n = (v) => (v === '' || v == null) ? null : Number(v);
+const f1 = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const f0 = (v) => Math.round(v).toLocaleString('en-US');
+const x2 = (v) => v.toFixed(2) + '×';
+const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const SVGNS = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs = {}, text) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+
+const rows = FILMS.map((f) => {
+  const lo = n(f.budget_low_musd), hi = n(f.budget_high_musd);
+  const budget = lo != null && hi != null ? (lo + hi) / 2 : null;
+  const gross = n(f.gross_musd), deal = n(f.deal_musd);
+  return { ...f, lo, hi, budget, gross, deal,
+    roi: gross != null && budget ? gross / budget : null,
+    dealRoi: deal != null && budget ? deal / budget : null,
+    budgetText: lo == null ? 'n/d' : (lo === hi ? f0(lo) : `${f0(lo)}–${f0(hi)}`) };
+});
+const theatrical = rows.filter((r) => r.status === 'Released' && r.platform === 'Theatrical').sort((a, b) => b.gross - a.gross);
+theatrical.forEach((r, i) => { r.rank = i + 1; });
+const streaming = rows.filter((r) => r.status === 'Released' && r.platform !== 'Theatrical').sort((a, b) => (b.deal ?? -1) - (a.deal ?? -1));
+let k = 0; streaming.forEach((r) => { r.rank = r.deal != null ? ++k : null; });
+const pipeline = rows.filter((r) => r.status === 'Upcoming');
+
+const total = theatrical.reduce((s, r) => s + r.gross, 0);
+const rois = theatrical.map((r) => r.roi).sort((a, b) => a - b);
+const median = rois.length % 2 ? rois[(rois.length - 1) / 2] : (rois[rois.length / 2 - 1] + rois[rois.length / 2]) / 2;
+const byCat = CATS.map((c) => { const g = theatrical.filter((r) => r.category === c).reduce((s, r) => s + r.gross, 0); return { c, g, pct: g / total * 100 }; });
+const controlled = byCat[0].pct + byCat[1].pct;
+const aboveBE = theatrical.filter((r) => r.roi >= BREAK_EVEN).length;
+const topFilm = theatrical[0];
+const bestRoi = theatrical.slice().sort((a, b) => b.roi - a.roi)[0];
+
+document.getElementById('lede').append(
+  el('b', {}, topFilm.title), ` is the top theatrical release at `, el('b', {}, `$${f1(topFilm.gross)}M`),
+  `. Sony-controlled IP (originals plus Spider-Man film rights) earned `, el('b', {}, `${controlled.toFixed(1)}%`),
+  ` of theatrical gross, and `, el('b', {}, `${aboveBE} of ${theatrical.length}`), ` releases cleared the ~2.5× break-even mark.`);
+
+const kWrap = document.getElementById('kpis');
+[
+  ['Theatrical gross, 2010–2026', `$${(total / 1000).toFixed(2)}B`, `${theatrical.length} releases, original runs`],
+  ['Median gross ÷ budget', x2(median), `Best: ${bestRoi.title} (${x2(bestRoi.roi)})`],
+  ['Sony-controlled IP share', `${controlled.toFixed(1)}%`, 'Originals + Spider-Man film rights'],
+  ['Disclosed streaming deals', `$${f0(streaming.reduce((s, r) => s + (r.deal || 0), 0))}M`, `${streaming.filter((r) => r.deal != null).length} of ${streaming.length} deals disclosed`]
+].forEach(([l, v, note]) => { const c = el('div', { class: 'card' }); c.append(el('p', { class: 'kpi-label' }, l), el('p', { class: 'kpi-value' }, v), el('p', { class: 'kpi-note' }, note)); kWrap.append(c); });
+
+const stack = document.getElementById('stack');
+stack.setAttribute('aria-label', byCat.map((b) => `${b.c} ${b.pct.toFixed(1)}%`).join(', '));
+const shares = document.getElementById('shares');
+byCat.forEach((b) => {
+  const seg = el('div'); seg.style.width = b.pct + '%'; seg.style.background = color(b.c); stack.append(seg);
+  const row = el('div', { class: 'row' }); const s = el('span', { class: 'sw' }); s.style.background = color(b.c);
+  row.append(s, el('span', {}, b.c), el('span', { class: 'pct' }, `${b.pct.toFixed(1)}%`), el('span', { class: 'amt' }, `$${f0(b.g)}M`));
+  shares.append(row);
+});
+
+['legend1', 'legend2'].forEach((id) => {
+  const ul = document.getElementById(id);
+  CATS.forEach((c) => { const li = el('li'); const s = el('span', { class: 'sw' }); s.style.background = color(c); li.append(s, c); ul.append(li); });
+  if (id === 'legend2') { const li = el('li'); li.append(el('span', { class: 'refkey' }), 'Break-even ~2.5×'); ul.append(li); }
+});
+
+function barChart(host, data, valueOf, label, fmt, tipLines, refValue, showRank = true) {
+  host.replaceChildren();
+  const width = Math.max(280, host.clientWidth), rowH = 40, right = 56, top = 4;
+  const height = top + data.length * rowH;
+  const max = Math.max(...data.map(valueOf), refValue || 0);
+  const sx = (v) => v / max * (width - right);
+  const svg = sv('svg', { viewBox: `0 0 ${width} ${height}`, height, role: 'img', 'aria-label': label });
+  const tip = el('div', { class: 'tip', hidden: '' });
+  data.forEach((d, i) => {
+    const g = sv('g', { transform: `translate(0,${top + i * rowH})` });
+    const w = Math.max(2, sx(valueOf(d)));
+    const bar = sv('rect', { x: 0, y: 18, height: 14, rx: 2, width: w }); bar.style.fill = color(d.category);
+    const hit = sv('rect', { x: 0, y: 0, width, height: rowH, fill: 'transparent' });
+    hit.addEventListener('pointermove', (ev) => {
+      tip.replaceChildren(el('div', { style: 'font-weight:600' }, d.title), el('div', { class: 'm' }, `${d.year} · ${d.category}`));
+      tipLines(d).forEach((t) => tip.append(el('div', {}, t)));
+      if (d.note) tip.append(el('div', { class: 'm' }, d.note));
+      tip.hidden = false;
+      const b = host.getBoundingClientRect();
+      tip.style.left = Math.max(0, Math.min(ev.clientX - b.left + 12, host.clientWidth - tip.offsetWidth - 4)) + 'px';
+      tip.style.top = (ev.clientY - b.top + 14) + 'px';
+    });
+    hit.addEventListener('pointerleave', () => { tip.hidden = true; });
+    g.append(sv('text', { x: 0, y: 12, 'font-size': 12, fill: 'var(--fg)' }, showRank ? `${d.rank}. ${d.title}` : d.title), bar,
+      sv('text', { x: w + 6, y: 30, 'font-size': 12, fill: 'var(--muted)' }, fmt(valueOf(d))), hit);
+    svg.append(g);
+  });
+  if (refValue) {
+    const rx = sx(refValue);
+    svg.insertBefore(sv('line', { x1: rx, x2: rx, y1: 0, y2: height, stroke: 'var(--ref)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }), svg.firstChild);
+  }
+  host.append(svg, tip);
+}
+const roiSorted = theatrical.slice().sort((a, b) => b.roi - a.roi).map((d) => ({ ...d }));
+function drawCharts() {
+  barChart(document.getElementById('chartGross'), theatrical, (d) => d.gross,
+    'Bar chart of worldwide gross for Sony Pictures Animation theatrical releases, US$ millions', f0,
+    (d) => [`Gross: $${f1(d.gross)}M`, `Budget: $${d.budgetText}M`]);
+  barChart(document.getElementById('chartRoi'), roiSorted, (d) => d.roi,
+    'Bar chart of gross divided by budget for each theatrical release, with a 2.5x break-even line', x2,
+    (d) => [`Gross ÷ budget: ${x2(d.roi)}`, `Gross $${f1(d.gross)}M on a $${d.budgetText}M budget`], BREAK_EVEN, false);
+}
+drawCharts();
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawCharts, 120); });
+
+const tag = (c) => { const t = el('span', { class: 'tag' }); const s = el('span', { class: 'sw' }); s.style.background = color(c); t.append(s, c); return t; };
+function fill(id, list, cols) {
+  const tb = document.getElementById(id);
+  list.forEach((r) => {
+    const tr = el('tr');
+    cols(r).forEach(([v, c]) => { const td = el('td', c ? { class: c } : {}); if (v instanceof Node) td.append(v); else td.textContent = String(v ?? ''); tr.append(td); });
+    tb.append(tr);
+  });
+}
+fill('tTheatrical', theatrical, (r) => [
+  [r.rank, 'num'], [r.title], [r.year], [tag(r.category)], [r.partner || '–'],
+  [f1(r.gross), 'num'], [r.budgetText, 'num'], [x2(r.roi), r.roi < BREAK_EVEN ? 'num below' : 'num'], [r.note || '', 'note']
+]);
+fill('tStreaming', streaming, (r) => [
+  [r.rank ?? '–', 'num'], [r.title], [r.year], [r.platform], [tag(r.category)], [r.model],
+  [r.budgetText, 'num'], [r.deal != null ? f0(r.deal) : 'Undisclosed', 'num'], [r.dealRoi != null ? x2(r.dealRoi) : 'n/a', 'num'], [r.note || '', 'note']
+]);
+fill('tPipe', pipeline, (r) => [[r.title], [r.release], [r.platform], [tag(r.category)], [r.model], [r.partner || '–'], [r.note || '', 'note']]);
+</script>
+</body>
+</html>
